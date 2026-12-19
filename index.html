@@ -1,0 +1,157 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INTERNET DOENTE</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#050505;color:white;
+ font-family:monospace;overflow-x:hidden
+}
+header{
+ position:relative;z-index:5;
+ padding:18px;text-align:center;
+ background:#080808;border-bottom:1px solid #333
+}
+h1{font-size:28px;letter-spacing:5px;margin:5px}
+p{color:#888;font-size:11px}
+#painel{
+ display:flex;justify-content:center;
+ align-items:center;gap:10px;flex-wrap:wrap;
+ padding:12px;position:relative;z-index:5;
+ background:#111
+}
+button,.upload{
+ background:#eee;color:#111;border:0;
+ padding:10px 13px;font-family:monospace;
+ font-weight:bold;cursor:pointer
+}
+#caos{
+ position:relative;width:100%;height:75vh;
+ min-height:450px;overflow:hidden;
+ background:#050505
+}
+.foto{
+ position:absolute;object-fit:cover;
+ border:1px solid #ffffff55;
+ cursor:pointer;
+}
+.foto:hover{z-index:4;transform:scale(2)}
+#rodape{text-align:center;padding:20px;color:#555;font-size:11px}
+input{display:none}
+
+#evento67{
+ position:fixed;
+ inset:0;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-size:55vw;
+ font-weight:1000;
+ color:white;
+ text-shadow:0 0 30px red,0 0 80px red;
+ z-index:9999;
+ pointer-events:none;
+ background:#0009;
+ animation:aparecer .5s infinite alternate;
+}
+@keyframes aparecer{
+ from{transform:scale(1);color:white}
+ to{transform:scale(1.08);color:red}
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>INTERNET DOENTE</h1>
+<p>UM MUSEU DE COISAS QUE NÃO DEVERIAM EXISTIR</p>
+</header>
+
+<div id="painel">
+<button onclick="maisCaos()">PIORAR TUDO</button>
+<label class="upload" for="arquivo">ENVIAR IMAGENS</label>
+<input id="arquivo" type="file" accept="image/*" multiple>
+<span id="nivel">CAOS: 1</span>
+</div>
+
+<div id="caos"></div>
+
+<div id="rodape">
+NINGUÉM ESTÁ NO CONTROLE.
+<br><br>VOCÊ CONTRIBUIU PARA ISSO.
+</div>
+
+<script>
+const mural=document.getElementById("caos");
+const nivelTexto=document.getElementById("nivel");
+
+let nivel=Number(localStorage.getItem("nivelCaos")||1);
+let imagens=[
+"https://picsum.photos/300/300?random=1",
+"https://picsum.photos/300/300?random=2",
+"https://picsum.photos/300/300?random=3",
+"https://picsum.photos/300/300?random=4",
+"https://picsum.photos/300/300?random=5",
+"https://picsum.photos/300/300?random=6",
+"https://picsum.photos/300/300?random=7",
+"https://picsum.photos/300/300?random=8",
+"https://picsum.photos/300/300?random=9",
+"https://picsum.photos/300/300?random=10"
+];
+
+function criarFoto(src){
+ const img=document.createElement("img");
+ img.src=src;
+ img.className="foto";
+ let tamanho=Math.max(12,100-nivel*4);
+ let largura=Math.random()*tamanho+15;
+ img.style.width=largura+"px";
+ img.style.height=(largura*(0.7+Math.random()))+"px";
+ img.style.left=Math.random()*95+"%";
+ img.style.top=Math.random()*95+"%";
+ img.style.zIndex=Math.floor(Math.random()*3);
+ mural.appendChild(img);
+}
+
+function atualizar(){
+ nivelTexto.textContent="CAOS: "+nivel;
+ localStorage.setItem("nivelCaos",nivel);
+}
+
+function maisCaos(){
+ nivel++;
+ atualizar();
+
+ for(let i=0;i<35;i++){
+  criarFoto(imagens[Math.floor(Math.random()*imagens.length)]);
+ }
+
+ if(nivel===67){
+  const meme=document.createElement("div");
+  meme.id="evento67";
+  meme.textContent="67";
+  document.body.appendChild(meme);
+ }
+}
+
+document.getElementById("arquivo").addEventListener("change",e=>{
+ for(const file of e.target.files){
+  if(!file.type.startsWith("image/"))continue;
+  const url=URL.createObjectURL(file);
+  imagens.push(url);
+  criarFoto(url);
+ }
+});
+
+atualizar();
+
+for(let i=0;i<100+nivel*10;i++){
+ criarFoto(imagens[Math.floor(Math.random()*imagens.length)]);
+}
+</script>
+</body>
+</html>
